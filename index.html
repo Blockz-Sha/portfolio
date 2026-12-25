@@ -1,0 +1,974 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b14">
+    <title>Shameer | Developer Portfolio</title>
+
+    <meta name="description" content="Shameer's developer portfolio. Explore programming, Roblox development, UI design, game systems and creative projects.">
+
+    <style>
+        :root {
+            --bg: #080b14;
+            --surface: #101624;
+            --surface-light: #151e30;
+            --text: #f2f5ff;
+            --muted: #9ba8bd;
+            --cyan: #56e6ff;
+            --purple: #a78bfa;
+            --border: rgba(255,255,255,.09);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .container {
+            width: min(1120px, 90%);
+            margin: auto;
+        }
+
+        /* Background */
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(86,230,255,.09), transparent 30%),
+                radial-gradient(circle at 85% 40%, rgba(167,139,250,.10), transparent 30%);
+        }
+
+        /* Navigation */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(8,11,20,.82);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-content {
+            min-height: 72px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--cyan);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--cyan);
+        }
+
+        .nav-button {
+            border: 1px solid rgba(86,230,255,.4);
+            padding: 9px 17px;
+            border-radius: 8px;
+            color: var(--cyan) !important;
+        }
+
+        /* Hero */
+
+        .hero {
+            min-height: 650px;
+            display: flex;
+            align-items: center;
+            padding: 100px 0;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 13px;
+            background: rgba(86,230,255,.07);
+            border: 1px solid rgba(86,230,255,.2);
+            border-radius: 30px;
+            color: var(--cyan);
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background: #65e6a2;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #65e6a2;
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 8vw, 86px);
+            line-height: 1.05;
+            letter-spacing: -4px;
+            margin-bottom: 22px;
+        }
+
+        .gradient {
+            background: linear-gradient(100deg, var(--cyan), var(--purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-description {
+            max-width: 620px;
+            color: var(--muted);
+            font-size: 18px;
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 13px 21px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 14px;
+            border: 1px solid var(--border);
+            transition: .2s;
+            cursor: pointer;
+        }
+
+        .button-primary {
+            background: var(--cyan);
+            color: #071018;
+            border-color: var(--cyan);
+        }
+
+        .button-secondary {
+            background: var(--surface);
+            color: var(--text);
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.1);
+        }
+
+        /* Sections */
+
+        section {
+            padding: 85px 0;
+            scroll-margin-top: 75px;
+        }
+
+        .section-heading {
+            margin-bottom: 35px;
+        }
+
+        .eyebrow {
+            color: var(--cyan);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(30px, 5vw, 43px);
+            letter-spacing: -1.5px;
+            margin-top: 8px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            margin-top: 9px;
+            max-width: 600px;
+        }
+
+        /* About */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 22px;
+        }
+
+        .about-card,
+        .info-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 27px;
+        }
+
+        .about-card p {
+            color: var(--muted);
+            margin-top: 12px;
+        }
+
+        .info-card h3 {
+            margin-bottom: 15px;
+        }
+
+        .info-list {
+            display: grid;
+            gap: 13px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .info-list strong {
+            color: var(--text);
+        }
+
+        /* Skills */
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .skill-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            transition: .2s;
+        }
+
+        .skill-card:hover {
+            border-color: rgba(86,230,255,.4);
+            transform: translateY(-4px);
+        }
+
+        .skill-icon {
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .skill-card h3 {
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        .skill-card p {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* Projects */
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 25px;
+        }
+
+        .filter {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 8px 15px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .filter:hover,
+        .filter.active {
+            background: rgba(86,230,255,.1);
+            border-color: var(--cyan);
+            color: var(--cyan);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: .25s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(86,230,255,.4);
+        }
+
+        .project-media {
+            height: 235px;
+            background: #0c1220;
+            overflow: hidden;
+        }
+
+        .project-media img,
+        .project-media video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .project-placeholder {
+            width: 100%;
+            height: 100%;
+            display: grid;
+            place-items: center;
+            color: var(--cyan);
+            font-size: 40px;
+            background:
+                radial-gradient(circle, rgba(86,230,255,.12), transparent 65%),
+                #0c1220;
+        }
+
+        .project-info {
+            padding: 22px;
+        }
+
+        .project-category {
+            color: var(--cyan);
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .project-info h3 {
+            margin: 7px 0;
+            font-size: 20px;
+        }
+
+        .project-info p {
+            color: var(--muted);
+            font-size: 13px;
+            min-height: 44px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 17px;
+        }
+
+        .tag {
+            padding: 5px 9px;
+            background: var(--surface-light);
+            border-radius: 5px;
+            color: #b9c5d8;
+            font-size: 11px;
+        }
+
+        .project-card.hidden {
+            display: none;
+        }
+
+        /* Contact */
+
+        .contact-card {
+            text-align: center;
+            padding: 55px 25px;
+            border-radius: 17px;
+            border: 1px solid rgba(86,230,255,.2);
+            background:
+                radial-gradient(circle at top, rgba(86,230,255,.09), transparent 65%),
+                var(--surface);
+        }
+
+        .contact-card h2 {
+            font-size: clamp(29px, 5vw, 43px);
+            margin: 10px 0;
+        }
+
+        .contact-card p {
+            color: var(--muted);
+            margin-bottom: 25px;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* Footer */
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 25px 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        footer strong {
+            color: var(--text);
+        }
+
+        /* Responsive */
+
+        @media (max-width: 750px) {
+            .nav-content {
+                flex-wrap: wrap;
+                padding: 15px 0;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: space-between;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 100px 0 75px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .about-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 430px) {
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .project-media {
+                height: 190px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container nav-content">
+            <a href="#" class="logo">Shameer<span>.dev</span></a>
+
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact" class="nav-button">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <main>
+        <header class="container hero">
+            <div class="hero-content">
+
+                <div class="status">
+                    <span class="status-dot"></span>
+                    Developer Portfolio
+                </div>
+
+                <h1>
+                    Hello, I'm<br>
+                    <span class="gradient">Shameer.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Developer and creator interested in programming,
+                    game development, software, UI design and building
+                    systems from the ground up.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#projects" class="button button-primary">
+                        Explore My Projects →
+                    </a>
+
+                    <a href="https://github.com/Blockz-Sha"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="button button-secondary">
+                        GitHub ↗
+                    </a>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- ABOUT -->
+        <section id="about">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">01 / About</span>
+                    <h2>Who am I?</h2>
+                    <p>A little introduction about me and what I create.</p>
+                </div>
+
+                <div class="about-grid">
+
+                    <div class="about-card">
+                        <h3>Beyond just coding.</h3>
+
+                        <p>
+                            I'm Shameer, a developer who enjoys experimenting
+                            with technology and turning ideas into working
+                            projects.
+                        </p>
+
+                        <p>
+                            My interests include game development, programming,
+                            software interfaces, game systems and exploring
+                            different technologies.
+                        </p>
+
+                        <p>
+                            I believe in learning by building, testing ideas
+                            and improving through every project.
+                        </p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Developer Information</h3>
+
+                        <div class="info-list">
+                            <div><strong>Name:</strong> Shameer</div>
+                            <div><strong>Discord:</strong> divinedevblockz</div>
+                            <div><strong>GitHub:</strong> Blockz-Sha</div>
+                            <div><strong>Interests:</strong> Software & Games</div>
+                            <div><strong>Portfolio:</strong> Personal Projects</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">02 / Skills</span>
+                    <h2>What I work with.</h2>
+                    <p>Technologies and areas I explore through my projects.</p>
+                </div>
+
+                <div class="skills-grid">
+
+                    <div class="skill-card">
+                        <div class="skill-icon">⌨️</div>
+                        <h3>Programming</h3>
+                        <p>Python, scripting and software development.</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">🎮</div>
+                        <h3>Game Development</h3>
+                        <p>Roblox development, game mechanics and systems.</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">🖥️</div>
+                        <h3>UI Design</h3>
+                        <p>Interfaces, HUDs and interactive experiences.</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">⚙️</div>
+                        <h3>Systems</h3>
+                        <p>Game logic, progression and custom systems.</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">🌐</div>
+                        <h3>Web Development</h3>
+                        <p>HTML, CSS and JavaScript projects.</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">🐧</div>
+                        <h3>Linux & Technology</h3>
+                        <p>Linux environments and technical experimentation.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">03 / Projects</span>
+                    <h2>Things I've built.</h2>
+                    <p>
+                        A collection of development experiments, systems,
+                        interfaces and creative projects.
+                    </p>
+                </div>
+
+                <div class="filters">
+                    <button class="filter active" data-filter="all">All</button>
+                    <button class="filter" data-filter="roblox">Roblox</button>
+                    <button class="filter" data-filter="systems">Systems</button>
+                    <button class="filter" data-filter="ui">UI Design</button>
+                    <button class="filter" data-filter="minecraft">Minecraft</button>
+                </div>
+
+                <div class="projects-grid">
+
+                    <!-- M1 -->
+                    <article class="project-card" data-category="roblox">
+                        <div class="project-media">
+                            <video src="media/M1.mp4"
+                                   controls
+                                   muted
+                                   preload="metadata"
+                                   playsinline></video>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-category">Roblox</span>
+                            <h3>M1 Combat System</h3>
+                            <p>A showcase of a custom M1 combat animation.</p>
+                            <div class="project-tags">
+                                <span class="tag">Roblox</span>
+                                <span class="tag">Combat</span>
+                                <span class="tag">Animation</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- M2 -->
+                    <article class="project-card" data-category="roblox">
+                        <div class="project-media">
+                            <video src="media/M2.mp4"
+                                   controls muted preload="metadata"
+                                   playsinline></video>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-category">Roblox</span>
+                            <h3>M2 Combat System</h3>
+                            <p>A second combat animation showcase.</p>
+                            <div class="project-tags">
+                                <span class="tag">Roblox</span>
+                                <span class="tag">Combat</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- WALK -->
+                    <article class="project-card" data-category="roblox">
+                        <div class="project-media">
+                            <video src="media/Walk.mp4"
+                                   controls muted preload="metadata"
+                                   playsinline></video>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-category">Roblox</span>
+                            <h3>Movement Animation</h3>
+                            <p>A showcase of custom character movement.</p>
+                            <div class="project-tags">
+                                <span class="tag">Animation</span>
+                                <span class="tag">Movement</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- LOCKPICK -->
+                    <article class="project-card" data-category="systems">
+                        <div class="project-media">
+                            <video src="media/LockPicksystem.mp4"
+                                   controls muted preload="metadata"
+                                   playsinline></video>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-category">Systems</span>
+                            <h3>Lockpick System</h3>
+                            <p>A showcase of a lockpicking game mechanic.</p>
+                            <div class="project-tags">
+                                <span class="tag">Game System</span>
+                                <span class="tag">Gameplay</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- VFX -->
+                    <article class="project-card" data-category="roblox">
+                        <div class="project-media">
+                            <video src="media/Vfx-M1.mp4"
+                                   controls muted preload="metadata"
+                                   playsinline></video>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-category">Roblox</span>
+                            <h3>M1 Visual Effects</h3>
+                            <p>A visual showcase of combat effects.</p>
+                            <div class="project-tags">
+                                <span class="tag">VFX</span>
+                                <span class="tag">Combat</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- HUD -->
+                    <article class="project-card" data-category="ui">
+                        <div class="project-media">
+                            <img src="media/HUDUI.png"
+                                 alt="HUD interface project"
+                                 loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <span class="project-category">UI Design</span>
+                            <h3>HUD Interface</h3>
+                            <p>A user interface design for a game HUD.</p>
+                            <div class="project-tags">
+                                <span class="tag">UI</span>
+                                <span class="tag">HUD</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- TERMINAL -->
+                    <article class="project-card" data-category="ui">
+                        <div class="project-media">
+                            <img src="media/terminalUI.png"
+                                 alt="Terminal interface project"
+                                 loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <span class="project-category">UI Design</span>
+                            <h3>Terminal Interface</h3>
+                            <p>A terminal-inspired interface design.</p>
+                            <div class="project-tags">
+                                <span class="tag">Interface</span>
+                                <span class="tag">Design</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- MINECRAFT MOD -->
+                    <article class="project-card" data-category="minecraft">
+                        <div class="project-media">
+                            <img src="media/TheExtremistMod.png"
+                                 alt="Minecraft mod project"
+                                 loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <span class="project-category">Minecraft</span>
+                            <h3>The Extremist Mod</h3>
+                            <p>A Minecraft horror mod project.</p>
+                            <div class="project-tags">
+                                <span class="tag">Minecraft</span>
+                                <span class="tag">Modding</span>
+                                <span class="tag">Horror</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- DEMO -->
+                    <article class="project-card" data-category="systems">
+                        <div class="project-media">
+                            <video src="media/Demo.mp4"
+                                   controls muted preload="metadata"
+                                   playsinline></video>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-category">Showcase</span>
+                            <h3>Development Demo</h3>
+                            <p>A video showcase of one of my projects.</p>
+                            <div class="project-tags">
+                                <span class="tag">Demo</span>
+                                <span class="tag">Development</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+            <div class="container">
+
+                <div class="contact-card">
+                    <span class="eyebrow">04 / Contact</span>
+
+                    <h2>Let's connect.</h2>
+
+                    <p>
+                        Interested in my work or want to discuss a project?
+                        Find me through the links below.
+                    </p>
+
+                    <div class="contact-buttons">
+
+                        <a href="mailto:crazelegend67@gmail.com"
+                           class="button button-primary">
+                            ✉ Email Me
+                        </a>
+
+                        <a href="https://github.com/Blockz-Sha"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="button button-secondary">
+                            GitHub ↗
+                        </a>
+
+                        <button class="button button-secondary"
+                                onclick="copyDiscord()">
+                            Discord: divinedevblockz
+                        </button>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-content">
+            <p>© 2026 <strong>Shameer</strong>. All rights reserved.</p>
+            <p>Built with HTML, CSS & JavaScript.</p>
+        </div>
+    </footer>
+
+    <script>
+        // PROJECT FILTERS
+
+        const filterButtons = document.querySelectorAll(".filter");
+        const projectCards = document.querySelectorAll(".project-card");
+
+        filterButtons.forEach(button => {
+            button.addEventListener("click", () => {
+
+                const selectedFilter = button.dataset.filter;
+
+                filterButtons.forEach(btn => {
+                    btn.classList.remove("active");
+                });
+
+                button.classList.add("active");
+
+                projectCards.forEach(card => {
+                    const category = card.dataset.category;
+
+                    const shouldShow =
+                        selectedFilter === "all" ||
+                        selectedFilter === category;
+
+                    card.classList.toggle("hidden", !shouldShow);
+                });
+            });
+        });
+
+        // COPY DISCORD USERNAME
+
+        function copyDiscord() {
+            const discordUsername = "divinedevblockz";
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(discordUsername)
+                    .then(() => {
+                        alert("Discord username copied: " + discordUsername);
+                    })
+                    .catch(() => {
+                        alert("Discord username: " + discordUsername);
+                    });
+            } else {
+                alert("Discord username: " + discordUsername);
+            }
+        }
+    </script>
+
+</body>
+</html>
